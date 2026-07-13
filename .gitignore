@@ -1,0 +1,90 @@
+# Python bytecode and caches
+__pycache__/
+*.py[cod]
+*$py.class
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+.coverage
+htmlcov/
+
+# Virtual environments
+.venv/
+venv/
+env/
+.conda/
+
+# Packaging and build artifacts
+build/
+dist/
+*.egg-info/
+
+# IDE and editor settings
+.vscode/
+.idea/
+*.swp
+*.swo
+
+# Local environment variables and credentials
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+
+# Local datasets (keep data out of Git)
+/data/**
+!/data/.gitkeep
+
+# Training checkpoints and model weights
+/checkpoints/**
+!/checkpoints/.gitkeep
+*.pt
+*.pth
+*.ckpt
+*.onnx
+
+# Logs and experiment trackers
+/logs/**
+!/logs/.gitkeep
+/runs/**
+!/runs/.gitkeep
+/wandb/
+/mlruns/
+*.log
+
+# Predictions and generated outputs
+/outputs/**
+!/outputs/.gitkeep
+/predictions/**
+!/predictions/.gitkeep
+
+# Temporary preprocessing artifacts
+/cache/
+/tmp/
+*.tmp
+*.temp
+
+# Large raster and array files outside data directories
+*.tif
+*.tiff
+*.jp2
+*.img
+*.vrt
+*.npy
+*.npz
+*.h5
+*.hdf5
+
+# Geospatial sidecar and auxiliary files
+*.aux.xml
+*.ovr
+*.msk
+
+# Operating system files
+.DS_Store
+Thumbs.db
+Desktop.ini
+
+# Jupyter notebook checkpoints
+.ipynb_checkpoints/
