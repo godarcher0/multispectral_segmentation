@@ -1,4 +1,4 @@
-"""Predict a segmentation mask for one .npz sample."""
+"""加载最佳模型，对单个 NPZ 样本预测并保存掩码与预览图。"""
 
 import argparse
 from pathlib import Path
@@ -11,6 +11,7 @@ from utils.visualization import save_color_mask, save_rgb_preview
 
 
 def main() -> None:
+    """解析推理参数，恢复模型并输出 NPY 和 PNG 预测结果。"""
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--checkpoint", default="outputs/best.pt")
     parser.add_argument("--input", required=True, help="Path to a sample .npz file")

@@ -1,4 +1,4 @@
-"""Generate a tiny, learnable four-band segmentation dataset."""
+"""生成可学习的四波段、三类别合成数据，用于打通分割流程。"""
 
 import argparse
 import json
@@ -8,6 +8,7 @@ import numpy as np
 
 
 def make_sample(size: int, rng: np.random.Generator):
+    """生成一幅含圆形和矩形目标的四波段影像及其类别掩码。"""
     yy, xx = np.mgrid[:size, :size]
     mask = np.zeros((size, size), dtype=np.int64)
 
@@ -36,6 +37,7 @@ def make_sample(size: int, rng: np.random.Generator):
 
 
 def generate_dataset(output: Path, size: int, counts: dict[str, int], seed: int) -> None:
+    """按 train、val、test 数量生成 NPZ 样本并写入元数据。"""
     rng = np.random.default_rng(seed)
     output.mkdir(parents=True, exist_ok=True)
     for split, count in counts.items():
@@ -53,6 +55,7 @@ def generate_dataset(output: Path, size: int, counts: dict[str, int], seed: int)
 
 
 def parse_args():
+    """定义并解析合成数据的输出目录、尺寸、数量和随机种子。"""
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--output", type=Path, default=Path("data/synthetic"))
     parser.add_argument("--size", type=int, default=128)

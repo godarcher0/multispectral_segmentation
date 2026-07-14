@@ -1,4 +1,4 @@
-"""Train TinyUNet on synthetic or contract-compatible .npz data."""
+"""训练并验证 TinyUNet，保存最佳模型、最新断点和训练历史。"""
 
 import argparse
 import json
@@ -19,6 +19,7 @@ from utils.transforms import RandomFlip
 
 
 def seed_everything(seed: int) -> None:
+    """固定 Python、NumPy 和 PyTorch 随机种子以提高可复现性。"""
     random.seed(seed)
     np.random.seed(seed)
     torch.manual_seed(seed)
@@ -27,12 +28,14 @@ def seed_everything(seed: int) -> None:
 
 
 def choose_device(requested: str) -> torch.device:
+    """根据请求和 CUDA 可用性选择训练设备。"""
     if requested == "auto":
         return torch.device("cuda" if torch.cuda.is_available() else "cpu")
     return torch.device(requested)
 
 
 def parse_args():
+    """定义并解析数据、训练超参数、设备和断点参数。"""
     defaults = Config()
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--data-dir", default=defaults.data_dir)
@@ -49,6 +52,7 @@ def parse_args():
 
 
 def main() -> None:
+    """构建数据、模型和优化器，执行训练验证并保存检查点。"""
     args = parse_args()
     config = Config(
         data_dir=args.data_dir,

@@ -1,3 +1,5 @@
+"""将类别掩码和多光谱影像保存为便于查看的 PNG 图片。"""
+
 from pathlib import Path
 
 import numpy as np
@@ -10,7 +12,7 @@ DEFAULT_PALETTE = np.asarray(
 
 
 def save_color_mask(mask: np.ndarray, path: str | Path) -> None:
-    """Save a class-index mask as a color PNG."""
+    """按预设调色板将类别索引掩码保存为彩色 PNG。"""
     if mask.ndim != 2:
         raise ValueError(f"mask must be [H, W], got {mask.shape}")
     if mask.min() < 0 or mask.max() >= len(DEFAULT_PALETTE):
@@ -21,7 +23,7 @@ def save_color_mask(mask: np.ndarray, path: str | Path) -> None:
 
 
 def save_rgb_preview(image: np.ndarray, path: str | Path) -> None:
-    """Save the first three bands as a display-only RGB preview."""
+    """拉伸影像前三个波段并保存为仅供查看的 RGB 预览图。"""
     rgb = np.moveaxis(image[:3], 0, -1)
     low, high = np.percentile(rgb, (1, 99))
     rgb = np.clip((rgb - low) / max(high - low, 1e-6), 0, 1)

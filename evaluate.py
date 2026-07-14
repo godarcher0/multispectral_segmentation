@@ -1,4 +1,4 @@
-"""Evaluate a trained checkpoint on a dataset split."""
+"""加载训练检查点，在指定数据划分上计算 loss、准确率和 IoU。"""
 
 import argparse
 import json
@@ -13,6 +13,7 @@ from utils.engine import evaluate_loader
 
 
 def main() -> None:
+    """解析评估参数，恢复模型并输出 JSON 格式的评估结果。"""
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--checkpoint", default="outputs/best.pt")
     parser.add_argument("--data-dir", default=None)

@@ -1,3 +1,5 @@
+"""提供验证循环，统一统计数据集损失与分割指标。"""
+
 import torch
 
 from metrics import confusion_matrix, metrics_from_confusion
@@ -5,6 +7,7 @@ from metrics import confusion_matrix, metrics_from_confusion
 
 @torch.no_grad()
 def evaluate_loader(model, loader, criterion, device, num_classes: int):
+    """遍历 DataLoader，累计混淆矩阵并返回平均损失与指标。"""
     model.eval()
     total_loss = 0.0
     matrix = torch.zeros((num_classes, num_classes), dtype=torch.int64, device=device)
