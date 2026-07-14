@@ -1,0 +1,7 @@
+name: ms_seg
+channels:
+  - conda-forge
+dependencies:
+  - pip
+  - python=3.11
+prefix: /mnt/data1/hkb/conda/envs/ms_seg
