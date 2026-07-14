@@ -1,0 +1,49 @@
+"""Predict a segmentation mask for one .npz sample."""
+
+import argparse
+from pathlib import Path
+
+import numpy as np
+import torch
+
+from models import TinyUNet
+from utils.visualization import save_color_mask, save_rgb_preview
+
+
+def main() -> None:
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("--checkpoint", default="outputs/best.pt")
+    parser.add_argument("--input", required=True, help="Path to a sample .npz file")
+    parser.add_argument("--output-dir", default="outputs/prediction")
+    parser.add_argument("--device", default="auto")
+    args = parser.parse_args()
+
+    device_name = "cuda" if args.device == "auto" and torch.cuda.is_available() else args.device
+    if device_name == "auto":
+        device_name = "cpu"
+    device = torch.device(device_name)
+    checkpoint = torch.load(args.checkpoint, map_location=device)
+    config = checkpoint["config"]
+    model = TinyUNet(config["in_channels"], config["num_classes"], config["base_channels"]).to(device)
+    model.load_state_dict(checkpoint["model"])
+    model.eval()
+
+    with np.load(args.input) as sample:
+        image = sample["image"].astype(np.float32)
+    if image.ndim != 3 or image.shape[0] != config["in_channels"]:
+        raise ValueError(f"Expected [{config['in_channels']}, H, W], got {image.shape}")
+
+    tensor = torch.from_numpy(image).unsqueeze(0).to(device)
+    with torch.inference_mode():
+        mask = model(tensor).argmax(dim=1).squeeze(0).cpu().numpy().astype(np.uint8)
+
+    output_dir = Path(args.output_dir)
+    output_dir.mkdir(parents=True, exist_ok=True)
+    np.save(output_dir / "mask.npy", mask)
+    save_color_mask(mask, output_dir / "mask.png")
+    save_rgb_preview(image, output_dir / "input_rgb.png")
+    print(f"Saved prediction to {output_dir}")
+
+
+if __name__ == "__main__":
+    main()
