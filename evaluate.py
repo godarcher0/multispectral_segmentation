@@ -1,4 +1,12 @@
-"""加载训练检查点，在指定数据划分上计算 loss、准确率和 IoU。"""
+"""加载训练检查点，在指定数据划分上计算 loss、准确率和 IoU。
+
+运行示例：
+    python evaluate.py
+    python evaluate.py --checkpoint outputs/best.pt --split test
+    python evaluate.py --checkpoint outputs/last.pt --split val --batch-size 4
+    python evaluate.py --data-dir data/demo --device cuda:0
+    python evaluate.py --help
+"""
 
 import argparse
 import json

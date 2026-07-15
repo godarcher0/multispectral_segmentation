@@ -1,4 +1,14 @@
-"""生成可学习的四波段、三类别合成数据，用于打通分割流程。"""
+"""生成可学习的四波段、三类别合成数据，用于打通分割流程。
+
+默认生成 72 个 NPZ：训练集 48 个、验证集 12 个、测试集 12 个；每个文件
+包含 image [4,H,W] 和 mask [H,W]。
+
+运行示例：
+    python preprocess.py
+    python preprocess.py --size 64 --train-count 8 --val-count 4 --test-count 4
+    python preprocess.py --output data/demo --size 256 --seed 123
+    python preprocess.py --help
+"""
 
 import argparse
 import json
@@ -8,7 +18,6 @@ import numpy as np
 
 
 def make_sample(size: int, rng: np.random.Generator):
-    """生成一幅含圆形和矩形目标的四波段影像及其类别掩码。"""
     yy, xx = np.mgrid[:size, :size]
     mask = np.zeros((size, size), dtype=np.int64)
 
@@ -37,7 +46,6 @@ def make_sample(size: int, rng: np.random.Generator):
 
 
 def generate_dataset(output: Path, size: int, counts: dict[str, int], seed: int) -> None:
-    """按 train、val、test 数量生成 NPZ 样本并写入元数据。"""
     rng = np.random.default_rng(seed)
     output.mkdir(parents=True, exist_ok=True)
     for split, count in counts.items():
@@ -55,7 +63,6 @@ def generate_dataset(output: Path, size: int, counts: dict[str, int], seed: int)
 
 
 def parse_args():
-    """定义并解析合成数据的输出目录、尺寸、数量和随机种子。"""
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--output", type=Path, default=Path("data/synthetic"))
     parser.add_argument("--size", type=int, default=128)

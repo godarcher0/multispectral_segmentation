@@ -38,7 +38,8 @@
 
    python predict.py --checkpoint outputs/best.pt --input data/synthetic/test/sample_0000.npz
 
-   输出 outputs/prediction/mask.npy、mask.png 和 input_rgb.png。
+   输出保存在以样本名创建的独立目录中，例如
+   outputs/prediction/sample_0000/，包含 mask.npy、mask.png 和 input_rgb.png。
 
 5. 从断点继续训练（epochs 表示最终总轮数）：
 

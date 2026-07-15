@@ -1,4 +1,12 @@
-"""训练并验证 TinyUNet，保存最佳模型、最新断点和训练历史。"""
+"""训练并验证 TinyUNet，保存最佳模型、最新断点和训练历史。
+
+运行示例：
+    python train.py
+    python train.py --epochs 10 --batch-size 8 --device auto
+    python train.py --data-dir data/demo --output-dir outputs/demo --lr 0.0005
+    python train.py --epochs 20 --resume outputs/last.pt
+    python train.py --help
+"""
 
 import argparse
 import json
